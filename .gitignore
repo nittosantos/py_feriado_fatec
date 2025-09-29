@@ -1,0 +1,186 @@
+# ===========================================
+# AMBIENTE VIRTUAL
+# ===========================================
+venv/
+env/
+ENV/
+.venv/
+.env/
+
+# ===========================================
+# BANCO DE DADOS
+# ===========================================
+*.sqlite3
+*.db
+db.sqlite3
+feriados/db.sqlite3
+
+# ===========================================
+# ARQUIVOS DE CONFIGURAÇÃO E SEGREDOS
+# ===========================================
+.env
+.env.local
+.env.development
+.env.production
+.env.staging
+secrets.json
+config.json
+
+# ===========================================
+# ARQUIVOS DO DJANGO
+# ===========================================
+# Arquivos de migração (opcional - alguns projetos incluem)
+# */migrations/*.py
+# !*/migrations/__init__.py
+
+# Arquivos de cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Arquivos de distribuição
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ===========================================
+# ARQUIVOS DE LOG
+# ===========================================
+*.log
+logs/
+log/
+
+# ===========================================
+# ARQUIVOS DE MÍDIA E STATIC
+# ===========================================
+media/
+staticfiles/
+static_root/
+
+# ===========================================
+# ARQUIVOS DO SISTEMA OPERACIONAL
+# ===========================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ===========================================
+# IDEs E EDITORES
+# ===========================================
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# ===========================================
+# FERRAMENTAS DE DESENVOLVIMENTO
+# ===========================================
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# ===========================================
+# DEPLOYMENT E PRODUÇÃO
+# ===========================================
+# Docker
+.dockerignore
+Dockerfile
+docker-compose.yml
+docker-compose.override.yml
+
+# Heroku
+.heroku/
+
+# Vercel
+.vercel
+
+# ===========================================
+# OUTROS
+# ===========================================
+# Arquivos temporários
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Arquivos de configuração local
+local_settings.py
+settings_local.py
+
+# Arquivos de debug
+debug.log
+error.log

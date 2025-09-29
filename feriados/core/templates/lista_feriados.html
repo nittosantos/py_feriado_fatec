@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Lista de Feriados - Sistema de Feriados{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/lista_feriados.css' %}">
+{% endblock %}
+
+{% block page_title %}📋 Lista de Feriados{% endblock %}
+
+{% block content %}
+{% if feriados %}
+    <div class="feriados-grid">
+        {% for feriado in feriados %}
+            <div class="feriado-item">
+                <div class="feriado-nome">{{ feriado.nome }}</div>
+                <div class="feriado-data">{{ feriado.dia }}/{{ feriado.mes }}</div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-message">
+        <div class="empty-icon">📅</div>
+        <h3>Nenhum feriado cadastrado ainda</h3>
+        <p>Acesse o <a href="/admin/">admin</a> para adicionar feriados.</p>
+    </div>
+{% endif %}
+{% endblock %}

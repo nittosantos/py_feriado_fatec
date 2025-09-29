@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Verificar Feriado - Sistema de Feriados{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/verificar_feriado.css' %}">
+{% endblock %}
+
+{% block page_title %}🔍 Verificar Feriado{% endblock %}
+
+{% block content %}
+<div class="data-info">
+    📅 Hoje é {{ dia_atual }}/{{ mes_atual }}
+</div>
+
+{% if eh_feriado %}
+    <!-- CASO SEJA FERIADO -->
+    <div class="emoji">🎉</div>
+    <div class="feriado-message eh-feriado">É FERIADO!</div>
+
+    <div class="feriado-detalhes">
+        <div class="feriado-nome">{{ feriado_hoje.nome }}</div>
+        <div class="feriado-data">{{ feriado_hoje.dia }}/{{ feriado_hoje.mes }}</div>
+    </div>
+
+{% else %}
+    <!-- CASO NÃO SEJA FERIADO -->
+    <div class="emoji">😔</div>
+    <div class="feriado-message nao-eh-feriado">Não é feriado</div>
+    <div class="normal-day-message">
+        Hoje é um dia normal de trabalho.
+    </div>
+{% endif %}
+{% endblock %}

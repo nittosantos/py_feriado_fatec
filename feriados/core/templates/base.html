@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sistema de Feriados{% endblock %}</title>
+
+    <!-- CSS -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>{% block page_title %}📅 Sistema de Feriados{% endblock %}</h1>
+            <nav class="nav-links">
+                <a href="{% url 'verificar_feriado' %}">🏠 Início</a>
+                <a href="{% url 'lista_feriados' %}">📋 Ver Feriados</a>
+                <a href="/admin/">⚙️ Admin</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Sistema de Feriados - Desenvolvido por Nitto usando Django</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
