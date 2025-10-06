@@ -1,38 +1,39 @@
 from django.db import models
 from django.core.exceptions import ValidationError
+from datetime import date
 
 class FeriadoModel(models.Model):
     nome = models.CharField('Feriado', max_length=100)
-    dia = models.IntegerField('Data')
-    mes = models.IntegerField('Mês')
+    data = models.DateField('Data do Feriado')
     modificado_em = models.DateTimeField(verbose_name='modificado em', auto_now=True, auto_now_add=False)
 
     class Meta:
         verbose_name = 'Feriado'
         verbose_name_plural = 'Feriados'
-        ordering = ['mes', 'dia']
+        ordering = ['data']
 
     def clean(self):
-        # Validação do dia
-        if self.dia < 1 or self.dia > 31:
-            raise ValidationError({'dia': 'O dia deve estar entre 1 e 31.'})
-
-        # Validação do mês
-        if self.mes < 1 or self.mes > 12:
-            raise ValidationError({'mes': 'O mês deve estar entre 1 e 12.'})
-
-        # Validação de dias por mês
-        dias_por_mes = {
-            1: 31, 2: 29, 3: 31, 4: 30, 5: 31, 6: 30,
-            7: 31, 8: 31, 9: 30, 10: 31, 11: 30, 12: 31
-        }
-
-        if self.dia > dias_por_mes.get(self.mes, 31):
-            raise ValidationError({'dia': f'O mês {self.mes} não possui {self.dia} dias.'})
+        # Validação básica - Django já valida se é uma data válida
+        # Podemos adicionar validações específicas se necessário
+        if self.data:
+            # Verificar se não é uma data muito antiga ou muito futura
+            if self.data.year < 1900:
+                raise ValidationError({'data': 'Data não pode ser anterior a 1900.'})
+            if self.data.year > 2100:
+                raise ValidationError({'data': 'Data não pode ser posterior a 2100.'})
 
     def save(self, *args, **kwargs):
         self.clean()
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.nome} - {self.dia}/{self.mes}"
+        return f"{self.nome} - {self.data.strftime('%d/%m')}"
+
+    # Propriedades para compatibilidade com código antigo (se necessário)
+    @property
+    def dia(self):
+        return self.data.day
+
+    @property
+    def mes(self):
+        return self.data.month

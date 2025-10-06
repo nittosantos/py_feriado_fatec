@@ -15,7 +15,7 @@
         {% for feriado in feriados %}
             <div class="feriado-item">
                 <div class="feriado-nome">{{ feriado.nome }}</div>
-                <div class="feriado-data">{{ feriado.dia }}/{{ feriado.mes }}</div>
+                <div class="feriado-data">{{ feriado.data|date:"d/m" }}</div>
             </div>
         {% endfor %}
     </div>

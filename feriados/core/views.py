@@ -1,18 +1,24 @@
 from django.shortcuts import render
 from .models import FeriadoModel
-from datetime import datetime
+from datetime import date
 
 def verificar_feriado(request):
     """
     Verifica se hoje é feriado baseado na data atual
     """
     # 1. Pegar a data atual
-    hoje = datetime.now()
+    hoje = date.today()
     dia_atual = hoje.day
     mes_atual = hoje.month
 
     # 2. Buscar no banco se existe feriado para hoje
-    feriado_hoje = FeriadoModel.objects.filter(dia=dia_atual, mes=mes_atual).first()
+    # Usando a nova estrutura com DateField - mais eficiente!
+    # Agora considera também o ano para ser mais preciso
+    feriado_hoje = FeriadoModel.objects.filter(
+        data__day=dia_atual,
+        data__month=mes_atual,
+        data__year=hoje.year
+    ).first()
 
     # 3. Preparar o contexto para o template
     context = {

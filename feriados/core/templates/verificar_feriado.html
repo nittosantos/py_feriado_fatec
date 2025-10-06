@@ -21,7 +21,7 @@
 
     <div class="feriado-detalhes">
         <div class="feriado-nome">{{ feriado_hoje.nome }}</div>
-        <div class="feriado-data">{{ feriado_hoje.dia }}/{{ feriado_hoje.mes }}</div>
+        <div class="feriado-data">{{ feriado_hoje.data|date:"d/m" }}</div>
     </div>
 
 {% else %}
