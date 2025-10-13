@@ -1,9 +1,10 @@
 from django.contrib import admin
 from .models import FeriadoModel
+from datetime import datetime
 
 @admin.register(FeriadoModel)
 class FeriadoAdmin(admin.ModelAdmin):
-    list_display = ['id', 'nome', 'data', 'dia_mes', 'modificado_em']
+    list_display = ['id', 'nome', 'data', 'modificado_em', 'register_this_month']
     list_filter = ['data']
     search_fields = ['nome']
     ordering = ['data']
@@ -17,11 +18,13 @@ class FeriadoAdmin(admin.ModelAdmin):
     # Permite edição inline na lista
     list_display_links = ['nome']
 
-    # Método personalizado para exibir dia/mês na lista
-    def dia_mes(self, obj):
-        return obj.data.strftime('%d/%m')
-    dia_mes.short_description = 'Dia/Mês'
-    dia_mes.admin_order_field = 'data'
+    # Verificar se o feriado é do mês corrente
+    def register_this_month(self, obj):
+        hoje = datetime.now()
+        return obj.data.month == hoje.month and obj.data.year == hoje.year
+    register_this_month.short_description = 'Mês Atual'
+    register_this_month.boolean = True  # Mostra como ícone ✓/✗
+    register_this_month.admin_order_field = 'data'
 
     # Adiciona permissões explícitas
     def has_add_permission(self, request):
