@@ -1,0 +1,81 @@
+{% extends 'base.html' %} {% load static %} {% block title %}Excluir Feriado{%
+endblock %} {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/forms.css' %}" />
+<link rel="stylesheet" href="{% static 'css/excluir_feriado.css' %}" />
+{% endblock %} {% block content %}
+<div class="container">
+  <div class="header-section">
+    <h1>🗑️ Excluir Feriado</h1>
+    <p class="subtitle">Confirmação de exclusão</p>
+  </div>
+
+  <!-- Mensagens de feedback -->
+  {% if messages %} {% for message in messages %}
+  <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+  {% endfor %} {% endif %}
+
+  <!-- Aviso de confirmação -->
+  <div class="warning-section">
+    <div class="warning-icon">⚠️</div>
+    <h2>Atenção!</h2>
+    <p>Você está prestes a excluir permanentemente este feriado:</p>
+  </div>
+
+  <!-- Informações do feriado a ser excluído -->
+  <div class="feriado-details">
+    <div class="detail-card">
+      <h3>📋 Detalhes do Feriado</h3>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <strong>Nome:</strong>
+          <span>{{ feriado.nome }}</span>
+        </div>
+        <div class="detail-item">
+          <strong>Data:</strong>
+          <span>{{ feriado.data|date:"d/m/Y" }}</span>
+        </div>
+        <div class="detail-item">
+          <strong>Dia da Semana:</strong>
+          <span>{{ feriado.data|date:"l" }}</span>
+        </div>
+        {% if feriado.modificado_em %}
+        <div class="detail-item">
+          <strong>Última Modificação:</strong>
+          <span>{{ feriado.modificado_em|date:"d/m/Y H:i" }}</span>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulário de confirmação -->
+  <div class="confirmation-section">
+    <div class="confirmation-warning">
+      <p><strong>Esta ação não pode ser desfeita!</strong></p>
+      <p>O feriado será permanentemente removido do sistema.</p>
+    </div>
+
+    <form method="POST" class="confirmation-form">
+      {% csrf_token %}
+      <div class="form-actions">
+        <button type="submit" class="btn btn-danger">
+          🗑️ Sim, Excluir Feriado
+        </button>
+        <a href="{% url 'gerenciar_feriados' %}" class="btn btn-secondary">
+          ❌ Cancelar
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Links de navegação -->
+  <div class="navigation-section">
+    <a href="{% url 'gerenciar_feriados' %}" class="btn btn-secondary">
+      ← Voltar para Gerenciar Feriados
+    </a>
+    <a href="{% url 'editar_feriado' feriado.id %}" class="btn btn-warning">
+      ✏️ Editar ao invés de Excluir
+    </a>
+  </div>
+</div>
+{% endblock %}

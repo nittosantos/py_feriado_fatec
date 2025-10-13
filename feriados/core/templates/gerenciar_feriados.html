@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Gerenciar Feriados{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/forms.css' %}">
+<link rel="stylesheet" href="{% static 'css/gerenciar_feriados.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header-section">
+        <h1>🎉 Gerenciar Feriados</h1>
+        <p class="subtitle">Gerencie todos os feriados do sistema</p>
+    </div>
+
+    <!-- Mensagens de feedback -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Barra de busca e filtros -->
+    <div class="search-section">
+        <form method="GET" class="search-form">
+            <div class="search-row">
+                <div class="search-input-group">
+                    <input type="text" name="busca" placeholder="🔍 Buscar feriados..."
+                           value="{{ busca }}" class="search-input">
+                    <select name="ano" class="year-select">
+                        <option value="">Todos os anos</option>
+                        {% for ano in anos_disponiveis %}
+                            <option value="{{ ano }}" {% if ano_selecionado == ano|stringformat:"s" %}selected{% endif %}>
+                                {{ ano }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-search">Buscar</button>
+                    {% if busca or ano_selecionado %}
+                        <a href="{% url 'gerenciar_feriados' %}" class="btn btn-clear">Limpar</a>
+                    {% endif %}
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Formulário de criação -->
+    <div class="create-section">
+        <h2>➕ Adicionar Novo Feriado</h2>
+        <form method="POST" class="create-form">
+            {% csrf_token %}
+            <div class="form-row">
+                <div class="form-group">
+                    {{ form.nome.label_tag }}
+                    {{ form.nome }}
+                    {% if form.nome.errors %}
+                        <div class="error">{{ form.nome.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.data.label_tag }}
+                    {{ form.data }}
+                    {% if form.data.errors %}
+                        <div class="error">{{ form.data.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Criar Feriado</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Lista de feriados -->
+    <div class="list-section">
+        <div class="list-header">
+            <h2>📋 Lista de Feriados</h2>
+            <span class="total-count">Total: {{ total_feriados }} feriados</span>
+        </div>
+
+        {% if feriados %}
+            <div class="table-container">
+                <table class="feriados-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Data</th>
+                            <th>Dia da Semana</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for feriado in feriados %}
+                            <tr>
+                                <td class="nome-cell">
+                                    <strong>{{ feriado.nome }}</strong>
+                                </td>
+                                <td class="data-cell">
+                                    {{ feriado.data|date:"d/m/Y" }}
+                                </td>
+                                <td class="dia-cell">
+                                    {{ feriado.data|date:"l" }}
+                                </td>
+                                <td class="actions-cell">
+                                    <a href="{% url 'editar_feriado' feriado.id %}"
+                                       class="btn btn-edit" title="Editar">
+                                        ✏️
+                                    </a>
+                                    <a href="{% url 'excluir_feriado' feriado.id %}"
+                                       class="btn btn-delete" title="Excluir">
+                                        🗑️
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>🔍 Nenhum feriado encontrado.</p>
+                {% if busca or ano_selecionado %}
+                    <p>Tente ajustar os filtros de busca.</p>
+                {% else %}
+                    <p>Adicione seu primeiro feriado usando o formulário acima.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Links de navegação -->
+    <div class="navigation-section">
+        <a href="{% url 'verificar_feriado' %}" class="btn btn-secondary">
+            ← Voltar para Verificar Feriado
+        </a>
+        <a href="{% url 'lista_feriados' %}" class="btn btn-secondary">
+            📋 Ver Lista Simples
+        </a>
+    </div>
+</div>
+
+{% endblock %}

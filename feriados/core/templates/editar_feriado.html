@@ -1,0 +1,78 @@
+{% extends 'base.html' %} {% load static %} {% block title %}Editar Feriado{%
+endblock %} {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/forms.css' %}" />
+<link rel="stylesheet" href="{% static 'css/editar_feriado.css' %}" />
+{% endblock %} {% block content %}
+<div class="container">
+  <div class="header-section">
+    <h1>✏️ Editar Feriado</h1>
+    <p class="subtitle">Editando: <strong>{{ feriado.nome }}</strong></p>
+  </div>
+
+  <!-- Mensagens de feedback -->
+  {% if messages %} {% for message in messages %}
+  <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+  {% endfor %} {% endif %}
+
+  <!-- Formulário de edição -->
+  <div class="edit-section">
+    <form method="POST" class="edit-form">
+      {% csrf_token %}
+      <div class="form-row">
+        <div class="form-group">
+          {{ form.nome.label_tag }} {{ form.nome }} {% if form.nome.errors %}
+          <div class="error">{{ form.nome.errors.0 }}</div>
+          {% endif %}
+        </div>
+        <div class="form-group">
+          {{ form.data.label_tag }} {{ form.data }} {% if form.data.errors %}
+          <div class="error">{{ form.data.errors.0 }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+          💾 Salvar Alterações
+        </button>
+        <a href="{% url 'gerenciar_feriados' %}" class="btn btn-secondary">
+          ❌ Cancelar
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Informações do feriado -->
+  <div class="feriado-info">
+    <h3>📋 Informações do Feriado</h3>
+    <div class="info-grid">
+      <div class="info-item"><strong>ID:</strong> {{ feriado.id }}</div>
+      <div class="info-item">
+        <strong>Nome Atual:</strong> {{ feriado.nome }}
+      </div>
+      <div class="info-item">
+        <strong>Data Atual:</strong> {{ feriado.data|date:"d/m/Y" }}
+      </div>
+      <div class="info-item">
+        <strong>Dia da Semana:</strong> {{ feriado.data|date:"l" }}
+      </div>
+      {% if feriado.modificado_em %}
+      <div class="info-item">
+        <strong>Última Modificação:</strong> {{
+        feriado.modificado_em|date:"d/m/Y H:i" }}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Links de navegação -->
+  <div class="navigation-section">
+    <a href="{% url 'gerenciar_feriados' %}" class="btn btn-secondary">
+      ← Voltar para Gerenciar Feriados
+    </a>
+    <a href="{% url 'verificar_feriado' %}" class="btn btn-secondary">
+      🏠 Página Inicial
+    </a>
+  </div>
+</div>
+{% endblock %}
